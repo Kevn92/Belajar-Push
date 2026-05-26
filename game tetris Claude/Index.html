@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="wrapper">
+        <div id="game-container">
+
+            <div id="left-panel">
+                <div class="panel-box">
+                    <div class="panel-label">SKOR</div>
+                    <div id="score">0</div>
+                </div>
+                <div class="panel-box">
+                    <div class="panel-label">LEVEL</div>
+                    <div id="level">1</div>
+                </div>
+                <div class="panel-box">
+                    <div class="panel-label">LINES</div>
+                    <div id="lines">0</div>
+                </div>
+            </div>
+
+            <div id="canvas-wrapper">
+                <canvas id="board" width="300" height="600"></canvas>
+                <div id="overlay" class="hidden">
+                    <div id="overlay-title">GAME OVER</div>
+                    <div id="overlay-score"></div>
+                    <button id="restart-btn">MAIN LAGI</button>
+                </div>
+            </div>
+
+            <div id="right-panel">
+                <div class="panel-box">
+                    <div class="panel-label">BERIKUTNYA</div>
+                    <canvas id="next-canvas" width="120" height="120"></canvas>
+                </div>
+                <div class="panel-box controls-box">
+                    <div class="panel-label">KONTROL</div>
+                    <div class="control-row"><kbd>←</kbd><kbd>→</kbd> Geser</div>
+                    <div class="control-row"><kbd>↑</kbd> Rotasi</div>
+                    <div class="control-row"><kbd>↓</kbd> Turun</div>
+                    <div class="control-row"><kbd>Space</kbd> Drop</div>
+                    <div class="control-row"><kbd>P</kbd> Pause</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

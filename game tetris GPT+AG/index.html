@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <canvas id="tetris" width="300" height="600"></canvas>
+        </div>
+        <div class="side-panel">
+            <h1>TETRIS</h1>
+            <div class="info-box">
+                <p>Next Piece:</p>
+                <canvas id="next" width="120" height="120"></canvas>
+            </div>
+            <div class="info-box">
+                <p>Score: <span id="score">0</span></p>
+            </div>
+            <div class="info-box">
+                <p>Level: <span id="level">1</span></p>
+            </div>
+            <button id="restart">Restart</button>
+            <div class="controls-info">
+                <p><b>Controls:</b></p>
+                <p>← → : Move</p>
+                <p>↑ : Rotate</p>
+                <p>↓ : Drop</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

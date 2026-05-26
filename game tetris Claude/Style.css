@@ -1,0 +1,227 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0f;
+    color: #e0e0e0;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Subtle scanline texture */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.08) 2px,
+            rgba(0, 0, 0, 0.08) 4px);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ===== WRAPPER ===== */
+#wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ===== GAME CONTAINER ===== */
+#game-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* ===== CANVAS WRAPPER ===== */
+#canvas-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#board {
+    display: block;
+    background-color: #0d0d1a;
+    border: 2px solid #2a2a4a;
+    box-shadow:
+        0 0 20px rgba(80, 80, 200, 0.15),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== PANELS ===== */
+#left-panel,
+#right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 100px;
+}
+
+.panel-box {
+    background: #111122;
+    border: 1px solid #2a2a4a;
+    padding: 12px 14px;
+    border-radius: 4px;
+}
+
+.panel-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #555588;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+#score,
+#level,
+#lines {
+    font-size: 26px;
+    font-weight: bold;
+    color: #c0c0ff;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+/* ===== NEXT PIECE CANVAS ===== */
+#next-canvas {
+    display: block;
+    margin-top: 8px;
+    background: #0d0d1a;
+    border: 1px solid #1e1e3a;
+}
+
+/* ===== CONTROLS BOX ===== */
+.controls-box {
+    min-width: 110px;
+}
+
+.control-row {
+    font-size: 11px;
+    color: #777799;
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+kbd {
+    display: inline-block;
+    background: #1e1e3a;
+    border: 1px solid #3a3a6a;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-family: inherit;
+    color: #aaaacc;
+    margin-right: 3px;
+}
+
+/* ===== OVERLAY (Game Over / Pause) ===== */
+#overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 15, 0.88);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border: 2px solid #2a2a4a;
+}
+
+#overlay.hidden {
+    display: none;
+}
+
+#overlay-title {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 6px;
+    color: #ff4466;
+    text-shadow: 0 0 20px rgba(255, 60, 100, 0.6);
+}
+
+#overlay-score {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #9999cc;
+}
+
+#restart-btn {
+    margin-top: 8px;
+    background: transparent;
+    border: 2px solid #4444aa;
+    color: #aaaadd;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    letter-spacing: 3px;
+    padding: 10px 24px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s ease;
+}
+
+#restart-btn:hover {
+    background: #1a1a44;
+    border-color: #7777cc;
+    color: #ddddff;
+    box-shadow: 0 0 12px rgba(100, 100, 220, 0.4);
+}
+
+/* ===== PAUSED OVERLAY ===== */
+#pause-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 15, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+#pause-overlay.hidden {
+    display: none;
+}
+
+#pause-text {
+    font-size: 24px;
+    letter-spacing: 8px;
+    color: #aaaaee;
+    text-shadow: 0 0 16px rgba(150, 150, 255, 0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 560px) {
+    #game-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #left-panel {
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+        order: 1;
+    }
+
+    #canvas-wrapper {
+        order: 2;
+    }
+
+    #right-panel {
+        flex-direction: row;
+        justify-content: center;
+        width: 100%;
+        order: 3;
+    }
+}

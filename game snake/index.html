@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Snake Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Press+Start+2P&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <header class="game-header">
+            <h1 class="title">SNAKE</h1>
+            <div class="theme-switcher">
+                <button id="theme-cyber" class="theme-btn text-btn active">Neon</button>
+                <button id="theme-pixel" class="theme-btn text-btn">Pixel</button>
+                <button id="theme-mono" class="theme-btn text-btn">Mono</button>
+            </div>
+            <div class="score-board">
+                <div class="score-box">
+                    <span class="label">SCORE</span>
+                    <span class="value" id="current-score">0</span>
+                </div>
+                <div class="score-box">
+                    <span class="label">HI-SCORE</span>
+                    <span class="value" id="high-score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="game-container">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <div id="start-overlay" class="overlay active">
+                <h2>Ready?</h2>
+                <p>Gunakan tombol <span class="key-btn">W</span> <span class="key-btn">A</span> <span class="key-btn">S</span> <span class="key-btn">D</span></p>
+                <button id="start-btn">PLAY</button>
+            </div>
+            
+            <div id="game-over-overlay" class="overlay">
+                <h2>GAME OVER</h2>
+                <p>Skor Akhir: <span id="final-score">0</span></p>
+                <button id="restart-btn">RESTART</button>
+            </div>
+        </main>
+        
+        <footer class="game-footer">
+            <p>Controls: W (Atas) · A (Kiri) · S (Bawah) · D (Kanan)</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
